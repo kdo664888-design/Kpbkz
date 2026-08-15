@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КПБКЗ — Безопасность Коньячного Завода</title>
+    <style>
+        :root {
+            --bg-dark: #120e0b;
+            --bg-card: #1c1510;
+            --accent-orange: #d97706;
+            --accent-amber: #f59e0b;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #382b22;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-bottom: 2rem;
+        }
+
+        /* Шапка с адаптивностью для мобильных */
+        header {
+            background: linear-gradient(135deg, #1c1510 0%, #0a0705 100%);
+            border-bottom: 2px solid var(--accent-orange);
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-amber));
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #000;
+        }
+
+        .logo-text h1 {
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            color: var(--accent-amber);
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .emergency-btn {
+            background-color: #dc2626;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding-bottom: 5px;
+        }
+
+        nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--accent-amber);
+        }
+
+        /* Главный экран */
+        .hero {
+            padding: 2rem 1rem;
+            text-align: center;
+            background: radial-gradient(circle at center, #2c1e14 0%, var(--bg-dark) 70%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h2 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-main);
+        }
+
+        .hero h2 span {
+            color: var(--accent-amber);
+        }
+
+        .hero p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 100%;
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Карточки */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.25rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .card h3 {
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+            color: var(--accent-amber);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.4rem;
+        }
+
+        /* Форма */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        input, select, textarea {
+            background-color: #120e0b;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.75rem;
+            color: var(--text-main);
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-amber));
+            color: #000;
+            font-weight: bold;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Справка по чат айди */
+        .help-box {
+            background-color: #120e0b;
+            border: 1px dashed var(--border-color);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .help-box strong {
+            color: var(--text-main);
+        }
+
+        /* Подвал */
+        footer {
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 1.5rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            header {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 1.5rem 2rem;
+            }
+            nav {
+                overflow-x: visible;
+            }
+            .hero {
+                padding: 3rem 2rem;
+            }
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            .container {
+                display: grid;
+                grid-template-columns: 2fr 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="header-top">
+            <div class="logo-area">
+                <div class="logo-icon">КП</div>
+                <div class="logo-text">
+                    <h1>КПБКЗ</h1>
+                    <p>Безопасность Завода</p>
+                </div>
+            </div>
+            <a href="#emergency" class="emergency-btn">ТРЕВОГА</a>
+        </div>
+        <nav>
+            <a href="#report">Сообщить</a>
+            <a href="#status">Статус</a>
+            <a href="#rules">Правила</a>
+        </nav>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero">
+        <h2>Территория <span>безопасности</span> производства</h2>
+        <p>Система оперативного контроля и предотвращения рисков на объекте.</p>
+    </section>
+
+    <!-- Основной контент -->
+    <div class="container">
+        
+        <!-- Левая колонка -->
+        <main>
+            <!-- Форма отправки инцидента -->
+            <div class="card" id="report">
+                <h3>Сообщить об опасности</h3>
+                <form id="telegramForm">
+                    <div class="form-group">
+                        <label for="zone">Локация / Зона:</label>
+                        <select id="zone" required>
+                            <option value="">Выберите локацию...</option>
+                            <option value="Первый подъезд">Первый подъезд</option>
+                            <option value="Второй подъезд">Второй подъезд</option>
+                            <option value="Третий подъезд">Третий подъезд</option>
+                            <option value="База">База</option>
+                            <option value="Песочница">Песочница</option>
+                            <option value="Гаражи">Гаражи</option>
+                            <option value="Мусорки">Мусорки</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="threat-type">Тип опасности:</label>
+                        <select id="threat-type" required>
+                            <option value="">Выберите категорию...</option>
+                            <option value="Плантация дэмна">Плантация дэмна</option>
+                            <option value="Ярослав">Ярослав</option>
+                            <option value="Армия Насти">Армия Насти</option>
+                            <option value="Техническая неисправность">Техническая неисправность</option>
+                            <option value="Другое">Другое</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Описание проблемы:</label>
+                        <textarea id="description" rows="3" placeholder="Опишите детали..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Анонимно:</label>
+                        <input type="checkbox" id="isAnonymous" style="width: 20px; height: 20px; accent-color: var(--accent-orange);">
+                    </div>
+
+                    <button type="submit" id="submitBtn">Отправить в Telegram</button>
+                </form>
+
+                <!-- Инструкция по настройке -->
+                <div class="help-box">
+                    <strong>Как настроить получение сообщений в свой бот:</strong><br>
+                    1. Создайте бота через @BotFather и скопируйте его токен.<br>
+                    2. Напишите вашему боту любое сообщение в Telegram.<br>
+                    3. Узнайте свой Chat ID через бота <strong>@userinfobot</strong> (он пришлет цифры).<br>
+                    4. Вставьте токен и Chat ID в соответствующие строки кода ниже.
+                </div>
+            </div>
+        </main>
+
+        <!-- Правая колонка -->
+        <aside>
+            <div class="card" id="status">
+                <h3>Статус объекта</h3>
+                <div style="font-size: 0.9rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.8rem;">
+                    <div>Безопасных дней: <strong style="color: var(--accent-amber); font-size: 1.2rem;">248</strong></div>
+                    <div>Режим работы: <strong style="color: #10b981;">Штатный</strong></div>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Подвал -->
+    <footer>
+        <p>&copy; 2026 КПБКЗ. Все права защищены.</p>
+    </footer>
+
+    <!-- Скрипт отправки в Telegram с редиректом в приложение -->
+    <script>
+        // НАСТРОЙКИ (Вставьте свои данные сюда)
+        const TELEGRAM_BOT_TOKEN = '8851288614:AAHuyDmz8w3AvXSt2PfCYE97bI-MHvSDMTA'; // Пример: '123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ'
+        const TELEGRAM_CHAT_ID = '5521868226';       // Пример: '12345678'
+        const BOT_USERNAME = 'KpbkzBot'; // Пример: 'kpbkz_security_bot'
+
+        document.getElementById('telegramForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = 'Обработка...';
+            submitBtn.disabled = true;
+
+            const zone = document.getElementById('zone').value;
+            const threatType = document.getElementById('threat-type').value;
+            const description = document.getElementById('description').value;
+            const isAnonymous = document.getElementById('isAnonymous').checked ? 'Да' : 'Нет';
+
+            // Текст сообщения без смайлов
+            const message = `ТРЕВОГА НА ОБЬЕКТЕ\n\n` +
+                            `Локация: ${zone}\n` +
+                            `Угроза: ${threatType}\n` +
+                            `Описание: ${description}\n` +
+                            `Анонимно: ${isAnonymous}`;
+
+            try {
+                // Отправляем сообщение боту в чат
+                const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.ok) {
+                    alert('Данные зафиксированы! Сейчас вы будете перенаправлены в Telegram-бот.');
+                    document.getElementById('telegramForm').reset();
+                    
+                    // Перенаправляем пользователя в бот (открывает приложение или чат)
+                    window.location.href = `https://t.me/${BOT_USERNAME}`;
+                } else {
+                    alert('Ошибка отправки: проверьте правильность токена и Chat ID в коде.');
+                }
+            } catch (error) {
+                console.error('Ошибка:', error);
+                alert('Произошла ошибка сети при отправке.');
+            } finally {
+                submitBtn.textContent = 'Отправить в Telegram';
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
